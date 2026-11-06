@@ -13,8 +13,6 @@ type VenueImage = {
 
 const AREA_LABEL: Record<string, string> = {
   "culinary-hall": "Culinary Hall",
-  greenhouse: "Greenhouse",
-  courtyard: "Courtyard",
   "outdoor-patio": "Outdoor Patio",
 };
 
@@ -40,31 +38,6 @@ const VENUE_IMAGES: VenueImage[] = [
     alt: "Workshop in the Culinary Hall",
   },
   {
-    src: "/Updated Images/greenhouse.webp",
-    area: "greenhouse",
-    alt: "Greenhouse",
-  },
-  {
-    src: "/Updated Images/Green house sweet 16 party image.webp",
-    area: "greenhouse",
-    alt: "Greenhouse styled for a sweet sixteen",
-  },
-  {
-    src: "/Updated Images/Green house 25th bday party decor.webp",
-    area: "greenhouse",
-    alt: "Greenhouse decorated for a 25th birthday",
-  },
-  {
-    src: "/Updated Images/courtyard.webp",
-    area: "courtyard",
-    alt: "Courtyard",
-  },
-  {
-    src: "/Updated Images/courtyard 1.webp",
-    area: "courtyard",
-    alt: "Courtyard view",
-  },
-  {
     src: "/Updated Images/outdoor patio.webp",
     area: "outdoor-patio",
     alt: "Outdoor patio",
@@ -79,8 +52,6 @@ const VENUE_IMAGES: VenueImage[] = [
 const FILTERS = [
   { key: "all", label: "All" },
   { key: "culinary-hall", label: "Culinary Hall" },
-  { key: "greenhouse", label: "Greenhouse" },
-  { key: "courtyard", label: "Courtyard" },
   { key: "outdoor-patio", label: "Outdoor Patio" },
 ];
 

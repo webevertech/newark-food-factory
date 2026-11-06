@@ -9,7 +9,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Gallery",
   description:
-    "See every space inside Newark Food Factory — 1st floor event hall, 2nd floor production area, courtyard, outdoor patio, and greenhouse — before you book.",
+    "See every space inside Newark Food Factory — 1st floor event hall, 2nd floor production area, and outdoor patio — before you book.",
   path: "/gallery",
   keywords: [
     "Newark Food Factory gallery",

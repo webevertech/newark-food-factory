@@ -269,15 +269,15 @@ export default async function EventsPage() {
               Our Spaces
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
-              Five Distinct Spaces Under One Roof
+              Flexible Spaces Under One Roof
             </h2>
             <p className="mt-4 text-gray-600 leading-relaxed">
-              From the Culinary Hall to the courtyard and greenhouse — pick one
-              or combine them for something bigger.
+              From the Culinary Hall to the outdoor patio — pick one or
+              combine them for something bigger.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {[
               {
                 src: "/Updated Images/1st floor birthday party setup.webp",
@@ -292,24 +292,8 @@ export default async function EventsPage() {
                 alt: "Workshop in the Culinary Hall",
               },
               {
-                src: "/Updated Images/courtyard.webp",
-                alt: "Courtyard",
-              },
-              {
-                src: "/Updated Images/courtyard 1.webp",
-                alt: "Courtyard view",
-              },
-              {
                 src: "/Updated Images/outdoor patio.webp",
                 alt: "Outdoor patio",
-              },
-              {
-                src: "/Updated Images/greenhouse.webp",
-                alt: "Greenhouse",
-              },
-              {
-                src: "/Updated Images/Green house sweet 16 party image.webp",
-                alt: "Greenhouse styled for a sweet sixteen",
               },
             ].map(({ src, alt }) => (
               <div

@@ -511,19 +511,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid sm:grid-cols-2 gap-5">
             {[
               {
                 label: "Culinary Hall",
                 img: "/Updated Images/culinary hall.webp",
-              },
-              {
-                label: "Greenhouse",
-                img: "/Updated Images/greenhouse.webp",
-              },
-              {
-                label: "Courtyard",
-                img: "/Updated Images/courtyard.webp",
               },
               {
                 label: "Outdoor Patio",
@@ -532,14 +524,14 @@ export default function HomePage() {
             ].map(({ label, img }) => (
               <div
                 key={label}
-                className="group relative rounded-2xl overflow-hidden h-72"
+                className="group relative rounded-2xl overflow-hidden h-72 lg:h-96"
               >
                 <Image
                   src={img}
                   alt={`${label} at Newark Food Factory`}
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 640px) 50vw, 100vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-gray-950/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-5">
