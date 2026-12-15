@@ -21,7 +21,7 @@ import { Button } from "@/components/button";
 import { CTASection } from "@/components/cta-section";
 import Image from "next/image";
 import Link from "next/link";
-import { MENU_PDF_HREF } from "@/lib/site";
+import { DOORDASH_STORE_URL, MENU_PDF_HREF } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -65,31 +65,20 @@ export default function HomePage() {
               </div>
               <div className="mt-4 flex flex-wrap gap-3">
                 {[
-                  // Disabled until the online ordering link is ready.
-                  { label: "Order Meals — Coming Soon", href: "", icon: UtensilsCrossed, disabled: true },
+                  { label: "Order Meals", href: DOORDASH_STORE_URL, icon: UtensilsCrossed, external: true },
                   { label: "Book a Tour", href: "/contact#tour", icon: Warehouse },
                   { label: "Book an Event", href: "/events#inquiry", icon: CalendarDays },
-                ].map(({ label, href, icon: Icon, disabled }) =>
-                  disabled ? (
-                    <span
-                      key={label}
-                      aria-disabled="true"
-                      className="flex items-center gap-2 rounded-lg bg-white/[0.04] border border-white/10 px-4 py-2.5 text-sm font-medium text-white/45 cursor-not-allowed select-none"
-                    >
-                      <Icon className="h-4 w-4 text-white/35" />
-                      {label}
-                    </span>
-                  ) : (
+                ].map(({ label, href, icon: Icon, external }) => (
                   <Link
                     key={label}
                     href={href}
+                    {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                     className="group flex items-center gap-2 rounded-lg bg-white/[0.08] backdrop-blur-sm border border-white/15 px-4 py-2.5 text-sm font-medium text-white hover:bg-white/15 transition-colors"
                   >
                     <Icon className="h-4 w-4 text-primary-bright" />
                     {label}
                   </Link>
-                  )
-                )}
+                ))}
               </div>
 
               {/* Stat cards */}
@@ -388,8 +377,8 @@ export default function HomePage() {
           </ul>
           <div className="mt-10 flex flex-wrap gap-4">
             <Button href={MENU_PDF_HREF} external>View Menu</Button>
-            <Button href="/contact" variant="outline-light" disabled>
-              Order Now — Coming Soon
+            <Button href={DOORDASH_STORE_URL} variant="outline-light" external>
+              Order on DoorDash
             </Button>
           </div>
         </div>
