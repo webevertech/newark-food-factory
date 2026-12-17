@@ -35,7 +35,8 @@ deleting events.
    password with only letters and digits.
 3. Save. Hostinger redeploys and the app picks it up.
 
-No manual SQL is required — the table is created on first use. The statement it
+No manual SQL is required — the table is created on first use, and a table made
+before `image_url` existed gets that column added. The statement it
 runs is equivalent to:
 
 ```sql
@@ -49,6 +50,7 @@ CREATE TABLE IF NOT EXISTS events (
   venue       VARCHAR(300)  NULL,
   address     VARCHAR(300)  NULL,
   description TEXT          NULL,
+  image_url   VARCHAR(2048) NULL,
   ticket_url  VARCHAR(2048) NULL,
   category    VARCHAR(300)  NULL,
   price       VARCHAR(300)  NULL,

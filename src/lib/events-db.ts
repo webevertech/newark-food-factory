@@ -16,6 +16,7 @@ const COLUMNS = [
   "venue",
   "address",
   "description",
+  "image_url",
   "ticket_url",
   "category",
   "price",
@@ -36,6 +37,7 @@ CREATE TABLE IF NOT EXISTS ${TABLE} (
   venue       VARCHAR(300)  NULL,
   address     VARCHAR(300)  NULL,
   description TEXT          NULL,
+  image_url   VARCHAR(2048) NULL,
   ticket_url  VARCHAR(2048) NULL,
   category    VARCHAR(300)  NULL,
   price       VARCHAR(300)  NULL,
@@ -143,6 +145,7 @@ function toRow(event: PublicEvent): (string | null)[] {
     orNull(event.venue),
     orNull(event.address),
     orNull(event.description),
+    orNull(event.imageUrl),
     orNull(event.ticketUrl),
     orNull(event.category),
     orNull(event.price),
@@ -164,12 +167,30 @@ function rowToEvent(row: RowDataPacket): PublicEvent {
     venue: orUndefined(row.venue),
     address: orUndefined(row.address),
     description: orUndefined(row.description),
+    imageUrl: orUndefined(row.image_url),
     ticketUrl: orUndefined(row.ticket_url),
     category: orUndefined(row.category),
     price: orUndefined(row.price),
     calendarId: orUndefined(row.calendar_id),
     createdAt: fromMysqlDateTime(String(row.created_at)),
   };
+}
+
+// CREATE TABLE IF NOT EXISTS leaves an existing table alone, so tables made
+// before fliers were supported need the column added.
+async function addImageUrlColumn(pool: Pool): Promise<void> {
+  const [columns] = await pool.query<RowDataPacket[]>(
+    `SHOW COLUMNS FROM ${TABLE} LIKE 'image_url'`,
+  );
+  if (columns.length > 0) return;
+  try {
+    await pool.query(
+      `ALTER TABLE ${TABLE} ADD COLUMN image_url VARCHAR(2048) NULL AFTER description`,
+    );
+  } catch (err) {
+    // Another process added it between the check and the ALTER.
+    if ((err as { code?: string }).code !== "ER_DUP_FIELDNAME") throw err;
+  }
 }
 
 async function bulkInsert(events: PublicEvent[]): Promise<void> {
@@ -191,6 +212,7 @@ export function ensureReady(seed: () => Promise<PublicEvent[]>): Promise<void> {
     globalForEvents.__eventsReady = (async () => {
       const pool = getPool();
       await pool.query(CREATE_TABLE_SQL);
+      await addImageUrlColumn(pool);
       const [rows] = await pool.query<RowDataPacket[]>(
         `SELECT COUNT(*) AS total FROM ${TABLE}`,
       );

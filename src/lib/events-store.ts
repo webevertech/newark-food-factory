@@ -17,6 +17,8 @@ export type PublicEvent = {
   venue?: string;
   address?: string;
   description?: string;
+  /** Flier shown behind the header of the event details popup. */
+  imageUrl?: string;
   ticketUrl?: string;
   category?: string;
   price?: string;
@@ -197,6 +199,7 @@ function composeEvent(
     venue: input.venue,
     address: input.address,
     description: input.description,
+    imageUrl: input.imageUrl,
     ticketUrl: input.ticketUrl,
     category: input.category,
     price: input.price,

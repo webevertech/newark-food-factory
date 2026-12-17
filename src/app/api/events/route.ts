@@ -79,6 +79,12 @@ function sanitizeUrl(raw: string | undefined): string | undefined {
   return undefined;
 }
 
+// Flier images must be something an <img> can load.
+function sanitizeImageUrl(raw: string | undefined): string | undefined {
+  const url = sanitizeUrl(raw);
+  return url && /^(https?:\/\/|\/)/.test(url) ? url : undefined;
+}
+
 function normalizeDate(raw: string): string | null {
   const candidate = raw.includes(" ") && !raw.includes("T")
     ? raw.replace(" ", "T")
@@ -235,6 +241,7 @@ function buildInput(raw: IncomingPayload): BuildResult {
       pickString(raw, "description", "summary", "details", "notes"),
       LIMITS.description,
     ),
+    imageUrl: sanitizeImageUrl(pickString(raw, "imageUrl", "image_url", "image")),
     ticketUrl: sanitizeUrl(pickString(raw, "ticketUrl", "ticket_url", "url", "link")),
     category: clamp(pickString(raw, "category", "type"), LIMITS.short),
     price: clamp(pickString(raw, "price", "ticket_price"), LIMITS.short),

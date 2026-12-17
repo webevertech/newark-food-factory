@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import Image from "next/image";
 import {
   X,
   Clock,
@@ -140,6 +141,16 @@ function EventModal({
 
         {/* Header */}
         <div className="relative bg-gradient-to-br from-primary to-primary-dark text-white p-8 sm:p-10 overflow-hidden">
+          {event.imageUrl && (
+            <>
+              {/* Fliers can be hosted anywhere, which the image optimizer won't allow. */}
+              <Image src={event.imageUrl} alt="" fill unoptimized className="object-cover" />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-br from-primary/85 to-primary-dark/70"
+              />
+            </>
+          )}
           <div
             aria-hidden
             className="absolute inset-0 opacity-[0.08] pointer-events-none"

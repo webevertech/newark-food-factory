@@ -20,6 +20,13 @@ Use this when building the event submission form in GoHighLevel (GHL). Add each 
 - **Required:** No
 - **Field Name / Key:** `description`
 
+### 2b. Flier Image
+- **Label:** `Flier Image Link`
+- **Type:** Single Line Text (URL)
+- **Placeholder:** `https://…/flier.jpg`
+- **Required:** No (shows behind the header of the event's details popup)
+- **Field Name / Key:** `imageUrl`
+
 ### 3. Ticket / RSVP Link
 - **Label:** `Ticket or RSVP Link`
 - **Type:** Single Line Text (URL)
@@ -67,6 +74,7 @@ In GHL, add a **Webhook** action (Workflow → Trigger: Form Submitted → Actio
 {
   "title": "{{form.title}}",
   "description": "{{form.description}}",
+  "imageUrl": "{{form.imageUrl}}",
   "ticketUrl": "{{form.ticketUrl}}",
   "category": "{{form.category}}",
   "price": "{{form.price}}",
