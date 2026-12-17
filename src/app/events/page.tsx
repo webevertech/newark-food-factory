@@ -351,9 +351,6 @@ export default async function EventsPage() {
         </div>
       </section>
 
-      {/* UPCOMING PUBLIC EVENTS — section + section CTA only render when there's data */}
-      <UpcomingEventsSection id="upcoming-events" events={upcomingEvents} />
-
       {/* EVENT PACKAGES */}
       <section className="py-24 px-6 sm:px-10 lg:px-16 xl:px-20 bg-gray-950">
         <div className="max-w-7xl mx-auto">
@@ -554,40 +551,8 @@ export default async function EventsPage() {
         </div>
       </section>
 
-      {/* UPCOMING EVENTS — workshop registration form (GHL) */}
-      <section
-        id="workshop-registration"
-        className="py-24 px-6 sm:px-10 lg:px-16 xl:px-20 bg-gray-50 scroll-mt-24"
-      >
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
-              Upcoming Events
-            </h2>
-            <p className="mt-5 text-gray-600 leading-relaxed max-w-2xl mx-auto">
-              Choose a workshop and fill out the form below to register.
-            </p>
-          </div>
-          <iframe
-            src="https://links.newarkfoodfactory.com/widget/form/JLWRIL4on189edG06T6b"
-            // Starting height only; form_embed.js resizes it to fit the form.
-            style={{ width: "100%", height: "1468px", border: "none", borderRadius: "8px" }}
-            id="inline-JLWRIL4on189edG06T6b"
-            data-layout="{'id':'INLINE'}"
-            data-trigger-type="alwaysShow"
-            data-trigger-value=""
-            data-activation-type="alwaysActivated"
-            data-activation-value=""
-            data-deactivation-type="neverDeactivate"
-            data-deactivation-value=""
-            data-form-name="Workshop Registration Form"
-            data-height="1305"
-            data-layout-iframe-id="inline-JLWRIL4on189edG06T6b"
-            data-form-id="JLWRIL4on189edG06T6b"
-            title="Workshop Registration Form"
-          />
-        </div>
-      </section>
+      {/* UPCOMING EVENTS — only renders when there are events */}
+      <UpcomingEventsSection id="upcoming-events" events={upcomingEvents} />
 
       <Script
         src="https://links.newarkfoodfactory.com/js/form_embed.js"

@@ -24,8 +24,7 @@ export function UpcomingEventsSection({
             What&apos;s on the Calendar
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
-            {events.length} upcoming public event
-            {events.length === 1 ? "" : "s"} at NFF
+            Upcoming Events
           </h2>
           <p className="mt-5 text-gray-600 leading-relaxed max-w-2xl mx-auto">
             Chef tastings, pop-ups, mixers, and community gatherings — here&apos;s

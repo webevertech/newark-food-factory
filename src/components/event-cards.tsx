@@ -9,6 +9,7 @@ import {
   Tag,
   CalendarDays,
 } from "lucide-react";
+import { EventRsvpModal } from "@/components/event-rsvp-modal";
 import type { PublicEvent } from "@/lib/events-store";
 
 const VENUE_ADDRESS =
@@ -85,23 +86,14 @@ function countdownLabel(value: string): string {
   return `In ${Math.round(days / 30)} months`;
 }
 
-function normalizeTicketUrl(url: string | undefined): string | null {
-  if (!url) return null;
-  const trimmed = url.trim();
-  if (!trimmed) return null;
-  if (/^(https?:)?\/\//i.test(trimmed)) return trimmed;
-  if (trimmed.startsWith("/") || trimmed.startsWith("mailto:") || trimmed.startsWith("tel:")) {
-    return trimmed;
-  }
-  return `https://${trimmed}`;
-}
-
 function EventModal({
   event,
   onClose,
+  onRsvp,
 }: {
   event: PublicEvent;
   onClose: () => void;
+  onRsvp: () => void;
 }) {
   const handleEscape = useCallback(
     (e: KeyboardEvent) => {
@@ -121,9 +113,6 @@ function EventModal({
   }, [handleEscape]);
 
   const parts = dateParts(event.date);
-  const normalizedTicketUrl = normalizeTicketUrl(event.ticketUrl);
-  const ticketHref = normalizedTicketUrl ?? "/contact/";
-  const isExternalTicket = !!normalizedTicketUrl && /^https?:\/\//i.test(normalizedTicketUrl);
   const titleId = `event-${event.id}-title`;
 
   return (
@@ -225,16 +214,14 @@ function EventModal({
           </dl>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={ticketHref}
-              {...(isExternalTicket
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              className="inline-flex items-center gap-2 rounded-full bg-primary text-white px-6 py-3 text-sm font-bold hover:bg-primary-dark transition-colors"
+            <button
+              type="button"
+              onClick={onRsvp}
+              className="inline-flex items-center gap-2 rounded-full bg-primary text-white px-6 py-3 text-sm font-bold hover:bg-primary-dark transition-colors cursor-pointer"
             >
-              {normalizedTicketUrl ? "Reserve a Spot" : "Inquire to Attend"}
+              RSVP
               <ArrowUpRight className="h-4 w-4" />
-            </a>
+            </button>
             <button
               type="button"
               onClick={onClose}
@@ -274,7 +261,7 @@ function DetailRow({
 }
 
 export function FeaturedEventCard({ event }: { event: PublicEvent }) {
-  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<"details" | "rsvp" | null>(null);
   const parts = dateParts(event.date);
 
   return (
@@ -361,10 +348,19 @@ export function FeaturedEventCard({ event }: { event: PublicEvent }) {
                 : VENUE_ADDRESS}
             </p>
 
-            <div className="mt-10">
+            <div className="mt-10 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => setOpen(true)}
+                onClick={() => setView("rsvp")}
+                aria-label={`RSVP for ${event.title}`}
+                className="inline-flex items-center gap-2 rounded-full bg-primary text-white px-7 py-3.5 text-sm font-bold hover:bg-primary-dark transition-colors cursor-pointer"
+              >
+                RSVP
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("details")}
                 className="inline-flex items-center gap-2 rounded-full bg-white text-gray-950 px-7 py-3.5 text-sm font-bold hover:bg-primary-bright hover:text-white transition-colors cursor-pointer"
               >
                 View Event Details
@@ -375,22 +371,25 @@ export function FeaturedEventCard({ event }: { event: PublicEvent }) {
         </div>
       </article>
 
-      {open && <EventModal event={event} onClose={() => setOpen(false)} />}
+      {view === "details" && (
+        <EventModal
+          event={event}
+          onClose={() => setView(null)}
+          onRsvp={() => setView("rsvp")}
+        />
+      )}
+      {view === "rsvp" && <EventRsvpModal event={event} onClose={() => setView(null)} />}
     </>
   );
 }
 
 export function MiniEventCard({ event }: { event: PublicEvent }) {
-  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<"details" | "rsvp" | null>(null);
   const parts = dateParts(event.date);
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="group relative block text-left w-full bg-white border border-gray-200 rounded-2xl p-6 hover:border-primary/40 hover:shadow-lg transition-all cursor-pointer"
-      >
+      <div className="group relative w-full bg-white border border-gray-200 rounded-2xl p-6 hover:border-primary/40 hover:shadow-lg transition-all">
         <div className="flex items-center justify-between mb-5">
           <div className="inline-flex items-baseline gap-1.5">
             <span className="text-[10px] font-bold tracking-[0.25em] text-primary uppercase">
@@ -411,8 +410,15 @@ export function MiniEventCard({ event }: { event: PublicEvent }) {
           </div>
         )}
 
-        <h4 className="text-lg font-bold text-gray-900 leading-snug group-hover:text-primary transition-colors line-clamp-2 min-h-[3.25rem]">
-          {event.title}
+        <h4 className="text-lg font-bold text-gray-900 leading-snug group-hover:text-primary transition-colors min-h-[3.25rem]">
+          {/* Stretched over the card, so clicking anywhere but RSVP opens the details. */}
+          <button
+            type="button"
+            onClick={() => setView("details")}
+            className="text-left cursor-pointer after:absolute after:inset-0 after:rounded-2xl"
+          >
+            <span className="line-clamp-2">{event.title}</span>
+          </button>
         </h4>
 
         <div className="mt-4 space-y-1.5 text-xs text-gray-500">
@@ -441,11 +447,26 @@ export function MiniEventCard({ event }: { event: PublicEvent }) {
           <span className="text-sm font-bold text-gray-900">
             {event.price ?? "Inquire"}
           </span>
-          <ArrowUpRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <button
+            type="button"
+            onClick={() => setView("rsvp")}
+            aria-label={`RSVP for ${event.title}`}
+            className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-primary text-white px-5 py-2.5 text-sm font-bold hover:bg-primary-dark transition-colors cursor-pointer"
+          >
+            RSVP
+            <ArrowUpRight className="h-4 w-4" />
+          </button>
         </div>
-      </button>
+      </div>
 
-      {open && <EventModal event={event} onClose={() => setOpen(false)} />}
+      {view === "details" && (
+        <EventModal
+          event={event}
+          onClose={() => setView(null)}
+          onRsvp={() => setView("rsvp")}
+        />
+      )}
+      {view === "rsvp" && <EventRsvpModal event={event} onClose={() => setView(null)} />}
     </>
   );
 }

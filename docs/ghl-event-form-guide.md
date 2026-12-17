@@ -78,6 +78,16 @@ In GHL, add a **Webhook** action (Workflow → Trigger: Form Submitted → Actio
 
 ---
 
+## RSVP form (Workshop Registration Form)
+
+Every event card's RSVP button opens this form in a popup and fills in the event name. The form needs these settings in GHL:
+
+- **Event name field:** Single Line Text, **Hidden**, with its **Query Key** set to exactly `workshop_selection`. The popup already shows the event name, date and place above the form.
+- **Save progress / unfinished submissions:** Off. Otherwise a visitor who starts one event and then opens another can pick "Continue" and register for the first event by mistake.
+- **On submit:** Show a message, not a redirect. The website opens its own page, `/events/thank-you/`.
+
+---
+
 ## Quick checklist before going live
 
 - [ ] `title` and `isPublic` are marked Required in GHL
