@@ -22,6 +22,7 @@ export const metadata = createMetadata({
   description:
     "Gain real-world culinary and business experience while earning in a real production kitchen environment in Newark, NJ.",
   path: "/programs/work-based-learning",
+  image: "work-based-learning",
   keywords: ["culinary training Newark NJ", "work-based learning food", "paid culinary apprenticeship", "kitchen job training Newark"],
 });
 

@@ -32,6 +32,7 @@ export const metadata = createMetadata({
   description:
     "Create content. Host live dining experiences. Grow your audience. At Newark Food Factory, chefs step into a platform, not just a kitchen.",
   path: "/chef-studio",
+  image: "chef-studio",
   keywords: ["chef studio Newark", "culinary content creation", "live dining experience NJ", "chef platform Newark Food Factory"],
 });
 

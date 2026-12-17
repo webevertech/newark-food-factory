@@ -12,6 +12,7 @@ export const metadata = {
     description:
       "Resources, support, and community for food entrepreneurs at Newark Food Factory. Launch, operate, and scale your food business.",
     path: "/food-entrepreneurs",
+    image: "food-entrepreneurs",
     keywords: ["food entrepreneur Newark", "food business support NJ", "food startup resources", "culinary entrepreneur program"],
   }),
   robots: { index: false, follow: true },

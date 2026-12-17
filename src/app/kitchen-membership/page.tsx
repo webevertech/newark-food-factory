@@ -29,6 +29,7 @@ export const metadata = createMetadata({
   description:
     "Five tiers built for every stage of your food business. Real kitchen access, real coaching, real distribution channels through our IITNJ ecosystem. Apply or tour today.",
   path: "/kitchen-membership",
+  image: "kitchen-membership",
   keywords: [
     "commissary kitchen Newark",
     "commercial kitchen rental NJ",

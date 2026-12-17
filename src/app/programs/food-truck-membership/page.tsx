@@ -20,6 +20,7 @@ export const metadata = createMetadata({
   description:
     "Commissary kitchen access, storage, and business growth support for food truck owners and caterers in Newark, NJ.",
   path: "/programs/food-truck-membership",
+  image: "food-truck-membership",
   keywords: ["food truck commissary Newark", "food truck kitchen rental NJ", "mobile food vendor support", "food truck storage Newark"],
 });
 

@@ -32,6 +32,7 @@ export const metadata = createMetadata({
   description:
     "Book Newark's most unique food-centered event space — a 5,000 sq ft venue for private, corporate, and community events with chef-driven catering options.",
   path: "/events",
+  image: "events",
   keywords: [
     "event space Newark NJ",
     "wedding venue Newark",

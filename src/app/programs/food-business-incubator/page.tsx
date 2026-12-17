@@ -16,6 +16,7 @@ export const metadata = createMetadata({
   description:
     "A structured program to take your food business from concept to revenue with mentorship, kitchen access, and real customers in Newark, NJ.",
   path: "/programs/food-business-incubator",
+  image: "food-business-incubator",
   keywords: ["food business incubator Newark", "food startup program NJ", "culinary business mentorship", "food venture accelerator"],
 });
 

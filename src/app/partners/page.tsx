@@ -18,6 +18,7 @@ export const metadata = createMetadata({
   description:
     "Partner with Newark Food Factory to support workforce development, small business growth, and community food access in Newark, NJ.",
   path: "/partners",
+  image: "partners",
   keywords: ["partner with Newark Food Factory", "community food access", "workforce development Newark", "food business sponsorship"],
 });
 

@@ -5,6 +5,7 @@ export const metadata = createMetadata({
   description:
     "Get in touch with Newark Food Factory. Inquire about kitchen membership, programs, catering, events, or starting a food business in Newark, NJ.",
   path: "/contact",
+  image: "contact",
   keywords: ["contact Newark Food Factory", "book kitchen tour", "catering inquiry Newark NJ", "food business consultation"],
 });
 

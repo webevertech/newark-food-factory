@@ -23,6 +23,7 @@ export const metadata = createMetadata({
   description:
     "Newark Food Factory is where futures are built through food, a place to learn, earn, launch, and own. Built by Ideal Institute of Technology.",
   path: "/about",
+  image: "about",
   keywords: [
     "about Newark Food Factory",
     "food innovation hub Newark",

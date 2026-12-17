@@ -20,6 +20,7 @@ export const metadata = createMetadata({
   description:
     "Turn your food idea into a market-ready product. Full-service development lab from recipe to retail in Newark, NJ.",
   path: "/programs/product-development-lab",
+  image: "product-development-lab",
   keywords: ["food product development Newark", "recipe to retail NJ", "food product lab", "CPG food development Newark"],
 });
 

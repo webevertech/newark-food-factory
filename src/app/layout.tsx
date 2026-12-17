@@ -7,7 +7,7 @@ import { ChatLauncher } from "@/components/chat-launcher";
 import { MetaPixel } from "@/components/meta-pixel";
 import { UtmPersist } from "@/components/utm-persist";
 import { MENU_PDF_HREF } from "@/lib/site";
-import { serializeJsonLd } from "@/lib/seo";
+import { serializeJsonLd, shareImage } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -53,12 +53,14 @@ export const metadata: Metadata = {
     title: "Newark Food Factory | Food Business Hub in Newark, NJ",
     description:
       "A food innovation hub powering daily meals, delivery, events, and food entrepreneurs in Newark, NJ.",
+    images: [shareImage("home", "Newark Food Factory | Food Business Hub in Newark, NJ")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Newark Food Factory | Food Business Hub",
     description:
       "A food innovation hub powering daily meals, delivery, events, and food entrepreneurs in Newark, NJ.",
+    images: [shareImage("home", "Newark Food Factory | Food Business Hub in Newark, NJ")],
   },
   robots: {
     index: true,

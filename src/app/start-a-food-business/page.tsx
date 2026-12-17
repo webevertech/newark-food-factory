@@ -27,6 +27,7 @@ export const metadata = createMetadata({
   description:
     "Launch your food business with Newark Food Factory. Kitchen access, coaching, sales channels, and community support from idea to scale.",
   path: "/start-a-food-business",
+  image: "start-a-food-business",
   keywords: ["start food business Newark", "how to start a food business NJ", "food business startup", "commercial kitchen access Newark"],
 });
 
